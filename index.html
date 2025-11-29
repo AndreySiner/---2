@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простой счётчик</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: linear-gradient(to right, #ffb6c1, #ffdab9);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            background-color: #fff;
+            color: black;
+            outline: none;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:hover:not(.disabled) {
+            transform: scale(1.05);
+        }
+
+        #result {
+            width: 100px;
+            height: 50px;
+            line-height: 50px;
+            font-size: 2rem;
+            border-radius: 5px;
+            background-color: red;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            visibility: hidden;
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Окошко результата -->
+    <div id="result">0</div>
+
+    <!-- Кнопки управления -->
+    <button id="minusBtn">Минус</button>
+    <button id="plusBtn">Плюс</button>
+
+    <!-- Сообщение при достижении экстремума -->
+    <p id="message"></p>
+</div>
+
+<script>
+    // Начальные настройки
+    let counterValue = 0;
+    const resultElement = document.querySelector('#result');
+    const plusButton = document.querySelector('#plusBtn');
+    const minusButton = document.querySelector('#minusBtn');
+    const messageElement = document.querySelector('#message');
+
+    function updateCounter(value) {
+        counterValue += value;
+        resultElement.textContent = counterValue;
+
+        // Логика изменения фона окна результата
+        if (counterValue === 0) {
+            resultElement.style.backgroundColor = 'red';
+        } else if (counterValue > 0) {
+            resultElement.style.backgroundColor = 'purple'; 
+        } else {
+            resultElement.style.backgroundColor = 'green';
+        }
+
+        // Блокировка кнопок при достижении крайних значений
+        if (counterValue >= 10) {
+            plusButton.classList.add('disabled');
+            plusButton.disabled = true;
+        } else {
+            plusButton.classList.remove('disabled');
+            plusButton.disabled = false;
+        }
+
+        if (counterValue <= -10) {
+            minusButton.classList.add('disabled');
+            minusButton.disabled = true;
+        } else {
+            minusButton.classList.remove('disabled');
+            minusButton.disabled = false;
+        }
+
+        // Появляется сообщение при достижении критичных значений
+        if (Math.abs(counterValue) === 10) {
+            messageElement.textContent = 'Вы достигли экстремального значения!';
+            messageElement.style.visibility = 'visible';
+        } else {
+            messageElement.style.visibility = 'hidden';
+        }
+    }
+
+    // Обработчики событий
+    plusButton.addEventListener('click', () => updateCounter(+1));
+    minusButton.addEventListener('click', () => updateCounter(-1));
+</script>
+</body>
+</html>
